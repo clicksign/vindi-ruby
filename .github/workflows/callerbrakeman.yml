@@ -1,0 +1,17 @@
+name: SAST - Brakeman
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  brakeman:
+    name: Brakeman
+    uses: clicksign/seguranca/.github/workflows/brakemansast.yml@main
+    with:
+      ruby-version: "3.3"
+      working-directory: "."
